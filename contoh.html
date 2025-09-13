@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NagaAir88</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+    }
+
+    /* HEADER / TOPBAR */
+    header {
+      background: #0d0d0d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #222;
+    }
+    header img {
+      height: 38px;
+    }
+    .menu-toggle {
+      font-size: 34px; /* garis 3 besar */
+      cursor: pointer;
+      color: #fff;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 280px;
+      height: 100%;
+      background: #111;
+      padding: 20px 0;
+      transition: 0.3s;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar .close-btn {
+      text-align: right;
+      font-size: 22px;
+      cursor: pointer;
+      margin: 0 20px 15px;
+      color: #ccc;
+    }
+    .sidebar img.logo {
+      height: 45px;
+      margin: 0 auto 20px;
+      display: block;
+    }
+    .sidebar nav {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #1f1f1f;
+      font-size: 16px;
+    }
+    .sidebar a:hover {
+      background: #222;
+    }
+    .sidebar i {
+      width: 22px;
+      text-align: center;
+      font-size: 18px;
+      color: #00aaff;
+    }
+
+    /* BANNER SLIDER */
+    .banner {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 15px;
+    }
+    .slides {
+      display: flex;
+      width: 500%;
+      animation: slide 15s infinite;
+    }
+    .slides img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    @keyframes slide {
+      0%,20% {margin-left: 0;}
+      25%,45% {margin-left: -100%;}
+      50%,70% {margin-left: -200%;}
+      75%,95% {margin-left: -300%;}
+      100% {margin-left: -400%;}
+    }
+
+    /* TOGEL BOX */
+    .togel {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding: 0 10px;
+    }
+    .togel div {
+      flex: 1;
+      background: #1a1a1a;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .togel h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      color: #00aaff;
+    }
+    .togel p {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0;
+    }
+    .togel small {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* JACKPOT */
+    .jackpot {
+      background: #2a2a2a;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 8px;
+      margin: 0 10px 15px;
+      font-size: 16px;
+      color: #ffcc00;
+    }
+
+    /* GAME POPULER */
+    .games {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 10px 80px; /* biar tidak ketutup navbar */
+    }
+    .games div {
+      min-width: 140px;
+      background: #1a1a1a;
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .games img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .games p {
+      font-size: 13px;
+      margin: 0;
+      color: #ccc;
+    }
+
+    /* BOTTOM NAVBAR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #1a1a1a;
+      padding: 10px 0;
+      border-top: 1px solid #333;
+      height: 64px;
+    }
+    .bottom-nav a {
+      flex: 1;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      text-align: center;
+    }
+    .bottom-nav i {
+      display: block;
+      margin: 0 auto 5px;
+      font-size: 20px;
+      color: #00aaff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header>
+  <img src="logo.png" alt="Logo">
+  <span class="menu-toggle" onclick="openMenu()">☰</span>
+</header>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="close-btn" onclick="closeMenu()">✖</div>
+  <img src="logo.png" alt="Logo" class="logo">
+  <nav>
+    <a href="#"><i class="fa-solid fa-house"></i> Beranda</a>
+    <a href="#"><i class="fa-solid fa-gift"></i> Promo</a>
+    <a href="#"><i class="fa-solid fa-circle-info"></i> Tentang Kami</a>
+    <a href="#"><i class="fa-solid fa-user-group"></i> Referral</a>
+    <a href="#"><i class="fa-solid fa-headset"></i> Pusat Bantuan</a>
+    <a href="#"><i class="fa-solid fa-mobile-screen"></i> Aplikasi</a>
+    <a href="#"><i class="fa-solid fa-language"></i> Bahasa Indonesia</a>
+  </nav>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="slides">
+    <img src="banner1.jpg" alt="">
+    <img src="banner2.jpg" alt="">
+    <img src="banner3.jpg" alt="">
+    <img src="banner4.jpg" alt="">
+    <img src="banner5.jpg" alt="">
+  </div>
+</div>
+
+<!-- TOGEL -->
+<div class="togel">
+  <div>
+    <h3>HONGKONG</h3>
+    <p>5114</p>
+    <small>Thu, 11/09/25</small>
+  </div>
+  <div>
+    <h3>SINGAPORE</h3>
+    <p>4603</p>
+    <small>Thu, 11/09/25</small>
+  </div>
+  <div>
+    <h3>SYDNEY</h3>
+    <p>1749</p>
+    <small>Fri, 12/09/25</small>
+  </div>
+</div>
+
+<!-- JACKPOT -->
+<div class="jackpot">
+  MEGA JACKPOT: Rp 25.324.061.316
+</div>
+
+<!-- GAME POPULER -->
+<h3 style="margin:10px;">Game Populer</h3>
+<div class="games">
+  <div><img src="1.jpg" alt=""><p>Gates of Olympus 1000</p></div>
+  <div><img src="2.jpg" alt=""><p>Horde 2 Winter</p></div>
+  <div><img src="3.jpg" alt=""><p>Mahjong Ways</p></div>
+  <div><img src="4.jpg" alt=""><p>Game 4</p></div>
+  <div><img src="5.jpg" alt=""><p>Game 5</p></div>
+</div>
+
+<!-- BOTTOM NAVBAR -->
+<div class="bottom-nav">
+  <a href="#"><i class="fa-solid fa-house"></i>Beranda</a>
+  <a href="#"><i class="fa-solid fa-user-plus"></i>Daftar</a>
+  <a href="#"><i class="fa-solid fa-right-to-bracket"></i>Login</a>
+  <a href="#"><i class="fa-solid fa-user-group"></i>Referral</a>
+  <a href="#"><i class="fa-solid fa-comments"></i>Live Chat</a>
+</div>
+
+<script>
+  function openMenu() {
+    document.getElementById('sidebar').classList.add('active');
+  }
+  function closeMenu() {
+    document.getElementById('sidebar').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
